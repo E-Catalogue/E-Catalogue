@@ -29,6 +29,9 @@ import { buildUnitCopyText, buildUnitShareMessage, buildWhatsAppShareUrl } from 
 import { store } from '@/app/store';
 import { showToast } from '@/app/store/uiSlice';
 import { HistoricalModeBadge } from '@/shared/components/ui/HistoricalModeBadge';
+import { BrochureModal } from '@/features/brochure/BrochureModal';
+import { UnitReportModal } from '@/features/brochure/UnitReportModal';
+import { ClipboardList, Megaphone } from 'lucide-react';
 
 const STATUS_LABEL: Record<StatusUnit, string> = { INVENTORY: 'Inventory', READY_STOCK: 'Ready Stock', HOLD: 'Hold', SOLD: 'Terjual' };
 const cardStatus = (status: StatusUnit): Exclude<StatusUnit, 'HOLD'> => ['READY_STOCK', 'SOLD'].includes(status) ? status as 'READY_STOCK' | 'SOLD' : 'INVENTORY';
@@ -378,6 +381,8 @@ const InventoryPageInner = () => {
   const [filter, setFilter]     = useState<FilterState>(FILTER_DEFAULT);
   const [statusUnit, setStatusUnit] = useState<Unit | null>(null);
   const [rekondisiTarget, setRekondisiTarget] = useState<Unit | null>(null);
+  const [brochureOpen, setBrochureOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [page, setPage]         = useState(1);
   const [limit, setLimit]       = useState(15);
   const debounced               = useDebouncedValue(query, 400);
@@ -571,8 +576,23 @@ const InventoryPageInner = () => {
       <PageHeader
         title="Inventori"
         description={`${visibleRows.length} dari ${total} unit`}
-        action={can('UNIT_CREATE') ? <Button icon={<Plus size={16} strokeWidth={2.5} />} onClick={m.openCreate}>Tambah Unit</Button> : undefined}
+        action={(can('UNIT_CREATE') || can('UNIT_BROCHURE_CREATE') || can('UNIT_REPORT_EXPORT')) ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {(can('UNIT_BROCHURE_CREATE') || can('UNIT_REPORT_EXPORT')) && (
+              <ActionMenu
+                label="Cetak"
+                items={[
+                  ...(can('UNIT_BROCHURE_CREATE') ? [{ icon: <Megaphone size={13} />, label: 'Cetak Brosur Promo', onClick: () => setBrochureOpen(true) }] : []),
+                  ...(can('UNIT_REPORT_EXPORT') ? [{ icon: <ClipboardList size={13} />, label: 'Report Stok (PDF/Excel)', onClick: () => setReportOpen(true) }] : []),
+                ]}
+              />
+            )}
+            {can('UNIT_CREATE') && <Button icon={<Plus size={16} strokeWidth={2.5} />} onClick={m.openCreate}>Tambah Unit</Button>}
+          </div>
+        ) : undefined}
       />
+      {brochureOpen && <BrochureModal open={brochureOpen} onClose={() => setBrochureOpen(false)} />}
+      {reportOpen && <UnitReportModal open={reportOpen} onClose={() => setReportOpen(false)} />}
 
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-wrap">

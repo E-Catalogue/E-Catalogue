@@ -192,3 +192,18 @@
   border-radius: 0.5rem;
 }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* ── Cetak brosur & report (dialog print browser → Simpan sebagai PDF) ── */
+@media print {
+  html, body { background: #fff !important; }
+  .print-pages .brochure-pages { gap: 0 !important; }
+  .brochure-page, .report-sheet {
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .brochure-page:last-child, .report-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .report-table thead { display: table-header-group; }
+  .report-table tr { break-inside: avoid; }
+}

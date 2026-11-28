@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as BrosurDemoRouteImport } from './routes/brosur-demo'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AdminRouteImport } from './routes/_admin'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as CetakReportRouteImport } from './routes/cetak.report'
+import { Route as CetakBrosurRouteImport } from './routes/cetak.brosur'
+import { Route as BrosurSlugRouteImport } from './routes/brosur.$slug'
 import { Route as PublicTestimoniRouteImport } from './routes/_public/testimoni'
 import { Route as PublicTentangRouteImport } from './routes/_public/tentang'
 import { Route as PublicSimulasiRouteImport } from './routes/_public/simulasi'
@@ -74,6 +78,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrosurDemoRoute = BrosurDemoRouteImport.update({
+  id: '/brosur-demo',
+  path: '/brosur-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
@@ -86,6 +95,21 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => PublicRoute,
+} as any)
+const CetakReportRoute = CetakReportRouteImport.update({
+  id: '/cetak/report',
+  path: '/cetak/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CetakBrosurRoute = CetakBrosurRouteImport.update({
+  id: '/cetak/brosur',
+  path: '/cetak/brosur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrosurSlugRoute = BrosurSlugRouteImport.update({
+  id: '/brosur/$slug',
+  path: '/brosur/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PublicTestimoniRoute = PublicTestimoniRouteImport.update({
   id: '/testimoni',
@@ -371,6 +395,7 @@ const AdminAccessControlMenusRoute = AdminAccessControlMenusRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
+  '/brosur-demo': typeof BrosurDemoRoute
   '/login': typeof LoginRoute
   '/analisispelanggan': typeof AdminAnalisispelangganRoute
   '/branch': typeof AdminBranchRoute
@@ -398,6 +423,9 @@ export interface FileRoutesByFullPath {
   '/simulasi': typeof PublicSimulasiRoute
   '/tentang': typeof PublicTentangRoute
   '/testimoni': typeof PublicTestimoniRoute
+  '/brosur/$slug': typeof BrosurSlugRoute
+  '/cetak/brosur': typeof CetakBrosurRoute
+  '/cetak/report': typeof CetakReportRoute
   '/access-control/menus': typeof AdminAccessControlMenusRoute
   '/access-control/roles': typeof AdminAccessControlRolesRoute
   '/access-control/users': typeof AdminAccessControlUsersRoute
@@ -430,6 +458,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
+  '/brosur-demo': typeof BrosurDemoRoute
   '/login': typeof LoginRoute
   '/analisispelanggan': typeof AdminAnalisispelangganRoute
   '/branch': typeof AdminBranchRoute
@@ -457,6 +486,9 @@ export interface FileRoutesByTo {
   '/simulasi': typeof PublicSimulasiRoute
   '/tentang': typeof PublicTentangRoute
   '/testimoni': typeof PublicTestimoniRoute
+  '/brosur/$slug': typeof BrosurSlugRoute
+  '/cetak/brosur': typeof CetakBrosurRoute
+  '/cetak/report': typeof CetakReportRoute
   '/access-control/menus': typeof AdminAccessControlMenusRoute
   '/access-control/roles': typeof AdminAccessControlRolesRoute
   '/access-control/users': typeof AdminAccessControlUsersRoute
@@ -491,6 +523,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_admin': typeof AdminRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
+  '/brosur-demo': typeof BrosurDemoRoute
   '/login': typeof LoginRoute
   '/_admin/analisispelanggan': typeof AdminAnalisispelangganRoute
   '/_admin/branch': typeof AdminBranchRoute
@@ -518,6 +551,9 @@ export interface FileRoutesById {
   '/_public/simulasi': typeof PublicSimulasiRoute
   '/_public/tentang': typeof PublicTentangRoute
   '/_public/testimoni': typeof PublicTestimoniRoute
+  '/brosur/$slug': typeof BrosurSlugRoute
+  '/cetak/brosur': typeof CetakBrosurRoute
+  '/cetak/report': typeof CetakReportRoute
   '/_public/': typeof PublicIndexRoute
   '/_admin/access-control/menus': typeof AdminAccessControlMenusRoute
   '/_admin/access-control/roles': typeof AdminAccessControlRolesRoute
@@ -553,6 +589,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/brosur-demo'
     | '/login'
     | '/analisispelanggan'
     | '/branch'
@@ -580,6 +617,9 @@ export interface FileRouteTypes {
     | '/simulasi'
     | '/tentang'
     | '/testimoni'
+    | '/brosur/$slug'
+    | '/cetak/brosur'
+    | '/cetak/report'
     | '/access-control/menus'
     | '/access-control/roles'
     | '/access-control/users'
@@ -612,6 +652,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/brosur-demo'
     | '/login'
     | '/analisispelanggan'
     | '/branch'
@@ -639,6 +680,9 @@ export interface FileRouteTypes {
     | '/simulasi'
     | '/tentang'
     | '/testimoni'
+    | '/brosur/$slug'
+    | '/cetak/brosur'
+    | '/cetak/report'
     | '/access-control/menus'
     | '/access-control/roles'
     | '/access-control/users'
@@ -672,6 +716,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_admin'
     | '/_public'
+    | '/brosur-demo'
     | '/login'
     | '/_admin/analisispelanggan'
     | '/_admin/branch'
@@ -699,6 +744,9 @@ export interface FileRouteTypes {
     | '/_public/simulasi'
     | '/_public/tentang'
     | '/_public/testimoni'
+    | '/brosur/$slug'
+    | '/cetak/brosur'
+    | '/cetak/report'
     | '/_public/'
     | '/_admin/access-control/menus'
     | '/_admin/access-control/roles'
@@ -734,7 +782,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
+  BrosurDemoRoute: typeof BrosurDemoRoute
   LoginRoute: typeof LoginRoute
+  BrosurSlugRoute: typeof BrosurSlugRoute
+  CetakBrosurRoute: typeof CetakBrosurRoute
+  CetakReportRoute: typeof CetakReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -744,6 +796,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brosur-demo': {
+      id: '/brosur-demo'
+      path: '/brosur-demo'
+      fullPath: '/brosur-demo'
+      preLoaderRoute: typeof BrosurDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public': {
@@ -766,6 +825,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRoute
+    }
+    '/cetak/report': {
+      id: '/cetak/report'
+      path: '/cetak/report'
+      fullPath: '/cetak/report'
+      preLoaderRoute: typeof CetakReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cetak/brosur': {
+      id: '/cetak/brosur'
+      path: '/cetak/brosur'
+      fullPath: '/cetak/brosur'
+      preLoaderRoute: typeof CetakBrosurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brosur/$slug': {
+      id: '/brosur/$slug'
+      path: '/brosur/$slug'
+      fullPath: '/brosur/$slug'
+      preLoaderRoute: typeof BrosurSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_public/testimoni': {
       id: '/_public/testimoni'
@@ -1287,7 +1367,11 @@ const PublicRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
+  BrosurDemoRoute: BrosurDemoRoute,
   LoginRoute: LoginRoute,
+  BrosurSlugRoute: BrosurSlugRoute,
+  CetakBrosurRoute: CetakBrosurRoute,
+  CetakReportRoute: CetakReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

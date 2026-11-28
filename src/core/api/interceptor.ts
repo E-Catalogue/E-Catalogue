@@ -42,7 +42,11 @@ const isPersistentMutation = (config: InternalAxiosRequestConfig) => {
   // Endpoint publik (katalog publik, tracking analitik, kalkulator kredit publik) juga tidak boleh meminta konfirmasi.
   return !url.includes('/auth/')
     && !url.includes('/public/')
-    && !url.includes('/pricing-preview');
+    && !url.includes('/pricing-preview')
+    // Query baca via POST (filter/daftar unit panjang): brosur & report stok.
+    && !url.includes('/brochures/candidates')
+    && !url.includes('/brochures/preview')
+    && !url.includes('/unit-reports/');
 };
 
 const mutationLabel = (method?: string) => method?.toUpperCase() === 'DELETE' ? 'Hapus Data' : 'Simpan Perubahan';
